@@ -2,7 +2,6 @@ import React from "react";
 import { Layout } from "../../components/layout/Layout";
 import {
   Download,
-  Calendar,
   Users,
   ShoppingCart,
   ListChecks,
@@ -18,7 +17,6 @@ import { toast } from "react-toastify";
 import { useAuth } from "../../context/useAuth";
 
 const descargas = [
-  { label: "Reuniones", icon: Calendar, key: "reuniones" },
   { label: "Actividades", icon: ListChecks, key: "actividades" },
   { label: "Pedidos", icon: ShoppingCart, key: "pedidos" },
   { label: "Clientes", icon: Users, key: "clientes" },

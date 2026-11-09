@@ -636,6 +636,11 @@ Sesión enfocada en probar WhatsApp local (Cloudflare tunnel) y corregir bugs de
 - Los endpoints `/descargas/*` solo exigen JWT (no rol admin en el backend); el gate admin sigue siendo solo del frontend (`session.user.user_metadata.rol`). No se tocó en esta sesión.
 - `getLeadsParaExport`/`getConversacionesParaExport`/`getZonasParaExport` cargan TODOS los registros sin paginación: con volumenes muy grandes convendría revisar el tamaño del XLSX generado.
 
+#### Actualización — Reuniones integradas al export de actividades (09/11)
+- `utils/exportActividades.ts` ya no filtra las actividades `tipo === 'reunion'`: incluye todas y enriquece las reuniones con `Ubicación`, `Tipo de Reunión`, `Estado de Reunión`, `Enlace de Reunión` y `Fecha Fin` usando `id_tipo_actividad`. Las reuniones sin actividad vinculada se agregan como filas adicionales (sin duplicar).
+- Columnas `Fecha` y `Hora` separadas (12h, zona `America/Caracas`), más `Mes` y `Año`, con AutoFilter y encabezado congelado.
+- En `pages/descargas/DescargasDB.tsx` se eliminó la tarjeta "Reuniones"; queda "Actividades" como único descargable de ese grupo.
+
 ### Punto 15 — PWA instalable + Web Push + Acceso biométrico (28/08) ✅ (build/lint/typecheck OK backend y frontend)
 
 > **Resumen**: (1) el CRM ahora es una **PWA instalable** en Android, iOS y Windows (manifest + service worker + iconos). (2) **Notificaciones push por dispositivo** (Web Push con VAPID): cada usuario instala la app y activa el permiso desde Configuración → "Notificaciones en este dispositivo"; el backend guarda la suscripción (`push_suscripciones`) y expone `enviarPushAUsuario`/`enviarPushAAdmins` listos para cablear eventos. (3) **Acceso biométrico (WebAuthn/passkey)**: el usuario registra su huella/rostro en Configuración → Seguridad y luego entra con "Entrar con huella" desde el Login (sin email/contraseña).
